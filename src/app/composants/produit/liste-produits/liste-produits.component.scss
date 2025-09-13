@@ -1,0 +1,21 @@
+.produits-container {
+  padding: 2rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.carte-produit {
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: transform 0.3s;
+}
+
+.carte-produit:hover {
+  transform: scale(1.02);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

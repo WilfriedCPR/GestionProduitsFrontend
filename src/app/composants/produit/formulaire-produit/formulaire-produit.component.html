@@ -1,0 +1,36 @@
+<div class="form-container">
+  <h2>{{ produitId ? 'Modifier un Produit' : 'Ajouter un Produit' }}</h2>
+
+  <form [formGroup]="produitForm" (ngSubmit)="onSubmit()">
+    <label>Nom du produit</label>
+    <input formControlName="nom" />
+
+    <label>Prix (FCFA)</label>
+    <input type="number" formControlName="prix" />
+
+    <label>Description</label>
+    <textarea formControlName="description"></textarea>
+
+    <label>Fournisseur</label>
+    <select formControlName="fournisseurId">
+      <option *ngFor="let f of fournisseurs" [value]="f.id">{{ f.nom }}</option>
+    </select>
+
+    <label>Catégories</label>
+    <select formControlName="categorieIds" multiple>
+      <option *ngFor="let c of categories" [value]="c.id">{{ c.nom }}</option>
+    </select>
+
+    <button type="submit" [disabled]="loading || produitForm.invalid">
+      {{ loading ? '⏳ Enregistrement...' : (produitId ? 'Modifier' : 'Ajouter') }}
+    </button>
+  </form>
+
+  <div class="spinner" *ngIf="loading">
+    <div class="loader"></div>
+  </div>
+
+  <div class="alert success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="produits-container">
+  <h2>Liste des Produits</h2>
+  <div *ngFor="let produit of produits" class="carte-produit">
+    <h3>{{ produit.nom }}</h3>
+    <p>Prix : {{ produit.prix }} FCFA</p>
+    <p *ngIf="produit.detailProduit">Description : {{ produit.detailProduit.description }}</p>
+    <button (click)="modifier(produit.id!)">✏️ Modifier</button>
+    <button (click)="supprimer(produit.id!)">🗑 Supprimer</button>
+  </div>
+</div>
